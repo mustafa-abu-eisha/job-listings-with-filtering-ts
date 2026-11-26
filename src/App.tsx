@@ -33,6 +33,7 @@ function App(): JSX.Element {
     <>
       <header className="h-39 w-full flex items-end bg-primary bg-(image:--bg-header-mobile) md:bg-(image:--bg-header-desktop) bg-cover bg-center bg-no-repeat"></header>
       <main>
+        <h1 className="sr-only">Job Listings With Filtering</h1>
         <div className="container">
           {isFilterFound && (
             <div className="flex justify-between items-center gap-4 py-5 pl-5 pr-6 sm:px-10 rounded-md relative -top-9 bg-white shadow-custom">
