@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "League Spartan", sans-serif;
+
+  --bg-header-mobile: url(./assets/images/bg-header-mobile.svg);
+  --bg-header-desktop: url(./assets/images/bg-header-desktop.svg);
+
+  --color-primary: hsl(180, 29%, 50%);
+  --color-secondary: hsl(180, 8%, 52%);
+  --color-dark: hsl(180, 14%, 20%);
+  --color-light: hsl(180, 52%, 96%);
+
+  --shadow-custom: 0px 10px 20px 0px hsl(180deg 29% 50%/20%);
+}
+
+@utility container {
+  @apply mx-auto max-w-full xl:max-w-277.5 px-6 xl:px-0;
+}
