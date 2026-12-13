@@ -14,6 +14,7 @@ This is a solution to the [Job listings with filtering challenge on Frontend Men
   - [Continued development](#continued-development)
   - [Useful resources](#useful-resources)
 - [Author](#author)
+- [Acknowledgments](#acknowledgments)
 
 ## Overview
 
@@ -27,14 +28,14 @@ Users should be able to:
 
 ### Screenshot
 
-|                                          The Design Without Filter                                          |                                          The Design With Filter                                          |
-| :---------------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------------------: |
-| <img src="./src/assets/images/design-screenshot.png" width="100%" alt="Design Without Filter Screenshot" /> | <img src="./src/assets/images/filter-screenshot.png" width="100%" alt="Design With Filter Screenshot" /> |
+|                                         The Design Without Filter                                         |                                         The Design With Filter                                         |
+| :-------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------: |
+| <img src="/docs/screenshots/design-screenshot.png" width="100%" alt="Design Without Filter Screenshot" /> | <img src="/docs/screenshots/filter-screenshot.png" width="100%" alt="Design With Filter Screenshot" /> |
 
 ### Links
 
-- [Solution URL Here](https://github.com/mustafa-abu-eisha/job-listings-with-filtering-ts)
-- [Live Site URL Here](https://job-listings-with-filtering-ts-live.pages.dev/)
+- [GitHub Repository](https://github.com/mustafa-abu-eisha/job-listings-with-filtering-ts)
+- [Live Demo](https://job-listings-with-filtering-ts-live.pages.dev/)
 
 ## My process
 
@@ -46,39 +47,22 @@ Users should be able to:
 - [TypeScript](https://www.typescriptlang.org/) - Typed JavaScript
 - [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
 - [Vite](https://vite.dev/) - Build tool and dev server
+- [Cloudflare Pages](https://pages.cloudflare.com/) - Deployment and hosting
 
 ### What I learned
 
-Building this project with TypeScript and Tailwind CSS helped reinforce strongly typed state modeling for dynamic filtering and clean component composition:
+Building this project with React, TypeScript, and Tailwind CSS reinforced typed state modeling, memoized filtering logic, and responsive UI layout:
 
-- **Typed filter criteria and job data:** Defining explicit interfaces and union types for job listings and active filter tags (`role`, `level`, `languages`, and `tools`) prevented mismatched property names and caught edge cases during compile time.
-- **Multi-tag filter matching:** Filtering listings so every active tag must be present in a job's combined categories kept the filter bar synchronized with the displayed cards and allowed single-tag removal or clearing all filters cleanly.
-- **Responsive layout with Tailwind CSS:** Structuring card metadata, badges, and the floating filter bar across mobile and desktop breakpoints using utility classes kept styling consistent and maintainable.
+- **Strongly typed filter and job models:** Defining explicit TypeScript interfaces and types for job listings and active filter criteria helped catch mismatches early and keep state updates predictable.
+- **Multi-tag filtering and memoization:** Combining job attributes into searchable keywords and matching every active filter tag with `every` inside `useMemo` keeps filtering accurate and avoids unnecessary recalculations when unrelated renders occur.
+- **Responsive layout with Tailwind CSS:** Structuring job cards, category tags, and the active filter bar across mobile and desktop screens using utility classes kept styling consistent across viewports.
 
 ```tsx
-export interface JobTypes {
-  id: number;
-  company: string;
-  logo: string;
-  new: boolean;
-  featured: boolean;
-  position: string;
-  role: string;
-  level: string;
-  postedAt: string;
-  contract: string;
-  location: string;
-  languages: string[];
-  tools: string[];
-}
-
-import { getKeyWords } from "./utils/getKeyWords";
-
 const filteredJobs = useMemo((): JobTypes[] => {
   if (filters.length === 0) return jobs;
+
   return jobs.filter((job: JobTypes): boolean => {
     const keyWords: string[] = getKeyWords(job);
-
     return filters.every((filter: string) => keyWords.includes(filter));
   });
 }, [filters]);
@@ -86,7 +70,7 @@ const filteredJobs = useMemo((): JobTypes[] => {
 
 ### Continued development
 
-In future iterations and similar projects, I plan to focus on:
+In future iterations, I plan to focus on:
 
 - Syncing active filter tags with URL query parameters so filtered views can be bookmarked or shared directly.
 
