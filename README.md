@@ -28,9 +28,9 @@ Users should be able to:
 
 ### Screenshot
 
-|                                         The Design Without Filter                                         |                                         The Design With Filter                                         |
-| :-------------------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------------------: |
-| <img src="/docs/screenshots/design-screenshot.png" width="100%" alt="Design Without Filter Screenshot" /> | <img src="/docs/screenshots/filter-screenshot.png" width="100%" alt="Design With Filter Screenshot" /> |
+|                                         The Design Without Filter                                          |                                         The Design With Filter                                          |
+| :--------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------: |
+| <img src="./docs/screenshots/design-screenshot.png" width="100%" alt="Design Without Filter Screenshot" /> | <img src="./docs/screenshots/filter-screenshot.png" width="100%" alt="Design With Filter Screenshot" /> |
 
 ### Links
 
